@@ -47,7 +47,7 @@ echo "🔧 Using model: $MODEL_NAME"
 QA_DIR="$ROOT_DIR/dataset/qa"
 VIDEO_ROOT="$ROOT_DIR/dataset/videos/original_video"
 GAZE_VIZ_VIDEO_ROOT="$ROOT_DIR/dataset/videos/gaze_viz_video"  # Gaze visualization videos
-cd $ROOT_DIR/StreamingBench/src
+cd "$ROOT_DIR/src"
 # Define all tasks
 declare -A TASKS
 TASKS["past_scene_reconstruction"]="StreamingBenchGaze_Past_StreamGaze:vispeak_past_scene_reconstruction.json"

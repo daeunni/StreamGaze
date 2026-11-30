@@ -68,7 +68,7 @@ GAZE_VIZ_VIDEO_ROOT="$ROOT_DIR/dataset/videos/gaze_viz_video"  # Gaze visualizat
 # Model to evaluate
 EVAL_MODEL="ViSpeak"
 
-cd ../src
+cd "$ROOT_DIR/src"
 
 # Past tasks: Use full video [0, timestamp]
 PAST_TASKS=(

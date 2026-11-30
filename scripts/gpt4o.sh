@@ -46,7 +46,7 @@ QA_DIR="$ROOT_DIR/dataset/qa"
 VIDEO_ROOT="$ROOT_DIR/dataset/videos/original_video" 
 GAZE_VIZ_VIDEO_ROOT="$ROOT_DIR/dataset/videos/gaze_viz_video"  # Gaze visualization videos
 
-cd ../src
+cd "$ROOT_DIR/src"
 
 # Past tasks: Use full video [0, timestamp]
 PAST_TASKS=(
