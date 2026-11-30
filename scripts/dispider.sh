@@ -47,6 +47,13 @@ echo "🔧 Using model: $MODEL_NAME"
 QA_DIR="$ROOT_DIR/dataset/qa"
 VIDEO_ROOT="$ROOT_DIR/dataset/videos/original_video"
 GAZE_VIZ_VIDEO_ROOT="$ROOT_DIR/dataset/videos/gaze_viz_video"  # Gaze visualization videos
+
+# Pass the gaze prompt and gaze-overlay videos only when --use_gaze_instruction is given
+GAZE_ARGS=()
+if [ "$USE_GAZE_VIZ" = "true" ]; then
+    GAZE_ARGS=(--use_gaze_instruction --gaze_viz_video_root "$GAZE_VIZ_VIDEO_ROOT")
+fi
+
 cd $ROOT_DIR/StreamingBench/src
 # Define all tasks
 declare -A TASKS
@@ -99,8 +106,7 @@ for i in {0..7}; do
         --data_file "$QA_DIR/$DATA_FILE" \
         --output_file "$RESULTS_DIR/${TASK_NAME}_output.json" \
         --video_root "$VIDEO_ROOT" \
-        --use_gaze_instruction \
-        --gaze_viz_video_root "$GAZE_VIZ_VIDEO_ROOT" \
+        "${GAZE_ARGS[@]}" \
         > "$LOGDIR/${TASK_NAME}.log" 2>&1 &
     PIDS_BATCH1+=($!)
     TASKS_BATCH1+=("$TASK_NAME")
@@ -139,8 +145,7 @@ for i in {8..9}; do
         --data_file "$QA_DIR/$DATA_FILE" \
         --output_file "$RESULTS_DIR/${TASK_NAME}_output.json" \
         --video_root "$VIDEO_ROOT" \
-        --use_gaze_instruction \
-        --gaze_viz_video_root "$GAZE_VIZ_VIDEO_ROOT" \
+        "${GAZE_ARGS[@]}" \
         > "$LOGDIR/${TASK_NAME}.log" 2>&1 &
     PIDS_BATCH2+=($!)
     TASKS_BATCH2+=("$TASK_NAME")
