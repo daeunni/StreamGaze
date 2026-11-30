@@ -40,6 +40,13 @@ echo "🔧 Using model: $MODEL_NAME"
 QA_DIR="$ROOT_DIR/dataset/qa"
 VIDEO_ROOT="$ROOT_DIR/dataset/videos/original_video"
 GAZE_VIZ_VIDEO_ROOT="$ROOT_DIR/dataset/videos/gaze_viz_video"  # Gaze visualization videos
+
+# Pass the gaze prompt and gaze-overlay videos only when --use_gaze_instruction is given
+GAZE_ARGS=()
+if [ "$USE_GAZE_VIZ" = "true" ]; then
+    GAZE_ARGS=(--use_gaze_instruction --gaze_viz_video_root "$GAZE_VIZ_VIDEO_ROOT")
+fi
+
 cd $ROOT_DIR/StreamingBench/src
 # Past tasks: Use full video [0, timestamp]
 PAST_TASKS=(
@@ -79,8 +86,7 @@ for TASK_FILE in "${PAST_TASKS[@]}"; do
         --data_file "$QA_DIR/$TASK_FILE" \
         --output_file "$RESULTS_DIR/${TASK_NAME}_output.json" \
         --video_root "$VIDEO_ROOT" \
-        --use_gaze_instruction \
-        --gaze_viz_video_root "$GAZE_VIZ_VIDEO_ROOT" \
+        "${GAZE_ARGS[@]}" \
         > "$LOGDIR/${TASK_NAME}.log" 2>&1 &
     PIDS+=($!)
     echo "    → PID: $! | Log: $LOGDIR/${TASK_NAME}.log"
@@ -98,8 +104,7 @@ for TASK_FILE in "${PRESENT_TASKS[@]}"; do
         --data_file "$QA_DIR/$TASK_FILE" \
         --output_file "$RESULTS_DIR/${TASK_NAME}_output.json" \
         --video_root "$VIDEO_ROOT" \
-        --use_gaze_instruction \
-        --gaze_viz_video_root "$GAZE_VIZ_VIDEO_ROOT" \
+        "${GAZE_ARGS[@]}" \
         > "$LOGDIR/${TASK_NAME}.log" 2>&1 &
     PIDS+=($!)
     echo "    → PID: $! | Log: $LOGDIR/${TASK_NAME}.log"
@@ -117,8 +122,7 @@ for TASK_FILE in "${FUTURE_TASKS[@]}"; do
         --data_file "$QA_DIR/$TASK_FILE" \
         --output_file "$RESULTS_DIR/${TASK_NAME}_output.json" \
         --video_root "$VIDEO_ROOT" \
-        --use_gaze_instruction \
-        --gaze_viz_video_root "$GAZE_VIZ_VIDEO_ROOT" \
+        "${GAZE_ARGS[@]}" \
         > "$LOGDIR/${TASK_NAME}.log" 2>&1 &
     PIDS+=($!)
     echo "    → PID: $! | Log: $LOGDIR/${TASK_NAME}.log"
@@ -136,8 +140,7 @@ for TASK_FILE in "${REMIND_TASKS[@]}"; do
         --data_file "$QA_DIR/$TASK_FILE" \
         --output_file "$RESULTS_DIR/${TASK_NAME}_output.json" \
         --video_root "$VIDEO_ROOT" \
-        --use_gaze_instruction \
-        --gaze_viz_video_root "$GAZE_VIZ_VIDEO_ROOT" \
+        "${GAZE_ARGS[@]}" \
         > "$LOGDIR/${TASK_NAME}.log" 2>&1 &
     PIDS+=($!)
     echo "    → PID: $! | Log: $LOGDIR/${TASK_NAME}.log"
